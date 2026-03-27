@@ -24,7 +24,9 @@ export default function Tickets() {
               internal, WhatsApp admin, atau platform pihak ketiga.
             </p>
             <a
-              href="#berita"
+              href="https://tiketapasaja.com/home"
+              target="_blank"
+              rel="noopener noreferrer"
               className="mt-6 inline-flex rounded-full bg-gold-500 px-6 py-3 font-semibold text-brand-900 transition hover:bg-gold-300"
             >
               Pantau Informasi

@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Daftar Peserta – HUT ke-165 HKBP</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    :root{--gold:#c9a84c;--gold-light:#e8c97a;--gold-dim:rgba(201,168,76,.15);--dark:#0b0c0e;--dark-2:#111318;--dark-3:#181c22;--dark-4:#1e232b;--text:#e8e4db;--muted:#8a8880;--border:rgba(201,168,76,.2);--r:12px;--red:#e05555;--green:#4caf7d}
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{background:var(--dark);color:var(--text);font-family:'DM Sans',sans-serif;font-size:16px;line-height:1.6;min-height:100vh}
+    body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");pointer-events:none;z-index:0;opacity:.5}
+    nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(20px,5vw,60px);height:68px;background:rgba(11,12,14,.9);backdrop-filter:blur(16px);border-bottom:1px solid var(--border)}
+    .nav-brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit}
+    .nav-logo{width:40px;height:40px;border-radius:50%;background:var(--gold-dim);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:18px;color:var(--gold)}
+    .brand-name{font-family:'Playfair Display',serif;font-weight:700;font-size:15px}
+    .brand-sub{font-size:11px;color:var(--gold);font-weight:500;letter-spacing:.08em}
+    .nav-back{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--muted);text-decoration:none;transition:color .2s}
+    .nav-back:hover{color:var(--gold)}
+
+    /* PAGE LAYOUT */
+    .page{position:relative;z-index:1;min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:100px clamp(20px,5vw,60px) 60px}
+    .page-header{text-align:center;max-width:600px;margin-bottom:48px}
+    .page-tag{display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:16px}
+    .page-tag::before,.page-tag::after{content:'';display:block;width:20px;height:1px;background:var(--gold)}
+    .page-title{font-family:'Playfair Display',serif;font-size:clamp(32px,5vw,48px);font-weight:900;color:#fff;line-height:1.1;margin-bottom:12px}
+    .page-title span{color:var(--gold)}
+    .page-desc{font-size:15px;color:var(--muted);line-height:1.7}
+
+    /* FORM CARD */
+    .form-card{background:var(--dark-2);border:1px solid var(--border);border-radius:20px;padding:clamp(28px,5vw,48px);width:100%;max-width:680px}
+
+    /* QUOTA BANNER */
+    .quota-banner{background:var(--gold-dim);border:1px solid var(--border);border-radius:10px;padding:14px 20px;margin-bottom:28px;display:flex;align-items:center;gap:12px;font-size:14px;color:var(--text)}
+    .quota-banner .q-icon{font-size:20px;flex-shrink:0}
+    .quota-info{flex:1}
+    .quota-info strong{color:var(--gold)}
+
+    /* FORM GROUPS */
+    .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+    .form-grid .full{grid-column:1/-1}
+    .fg{display:flex;flex-direction:column;gap:8px}
+    label{font-size:13px;font-weight:600;color:var(--text);letter-spacing:.03em}
+    label span{color:var(--gold);margin-left:2px}
+    input,select,textarea{background:var(--dark-3);border:1px solid rgba(255,255,255,.1);border-radius:8px;color:var(--text);font-family:'DM Sans',sans-serif;font-size:15px;padding:12px 16px;width:100%;transition:border-color .2s,box-shadow .2s;outline:none;appearance:none}
+    input::placeholder,textarea::placeholder{color:var(--muted)}
+    input:focus,select:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,168,76,.15)}
+    input.err,select.err,textarea.err{border-color:var(--red)}
+    select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%238a8880' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center;padding-right:40px;cursor:pointer}
+    select option{background:var(--dark-3);color:var(--text)}
+    textarea{resize:vertical;min-height:90px}
+    .err-msg{font-size:12px;color:var(--red);display:none}
+    .fg.has-err .err-msg{display:block}
+    .divider{border:none;border-top:1px solid var(--border);margin:8px 0}
+
+    /* SUBMIT */
+    .submit-wrap{margin-top:32px}
+    .btn-submit{width:100%;padding:16px;background:var(--gold);color:#000;font-family:'DM Sans',sans-serif;font-weight:700;font-size:16px;border:none;border-radius:10px;cursor:pointer;letter-spacing:.04em;transition:background .2s,transform .15s,box-shadow .2s;box-shadow:0 4px 24px rgba(201,168,76,.3)}
+    .btn-submit:hover:not(:disabled){background:var(--gold-light);transform:translateY(-2px)}
+    .btn-submit:disabled{opacity:.6;cursor:not-allowed;transform:none}
+    .form-note{font-size:12px;color:var(--muted);text-align:center;margin-top:12px}
+
+    /* SUCCESS STATE */
+    .success-state{display:none;text-align:center;padding:20px}
+    .success-state.show{display:block}
+    .success-icon{width:80px;height:80px;border-radius:50%;background:rgba(76,175,125,.15);border:2px solid var(--green);display:flex;align-items:center;justify-content:center;font-size:36px;margin:0 auto 24px}
+    .success-title{font-family:'Playfair Display',serif;font-size:28px;font-weight:700;color:#fff;margin-bottom:12px}
+    .success-desc{font-size:15px;color:var(--muted);margin-bottom:32px;line-height:1.7}
+    .success-ref{font-family:monospace;font-size:13px;background:var(--dark-3);border:1px solid var(--border);border-radius:8px;padding:10px 16px;color:var(--gold);display:inline-block;margin-bottom:32px}
+    .btn-back{display:inline-block;padding:12px 28px;background:transparent;border:1px solid var(--border);border-radius:8px;color:var(--text);text-decoration:none;font-weight:600;font-size:14px;transition:border-color .2s,color .2s}
+    .btn-back:hover{border-color:var(--gold);color:var(--gold)}
+
+    /* TOAST */
+    .toast{position:fixed;bottom:32px;right:32px;background:var(--dark-3);border:1px solid var(--border);border-radius:10px;padding:16px 20px;font-size:14px;color:var(--text);z-index:999;transform:translateY(20px);opacity:0;transition:all .3s;max-width:320px}
+    .toast.show{opacity:1;transform:none}
+    .toast.error{border-color:var(--red);color:var(--red)}
+    .toast.success{border-color:var(--green);color:var(--green)}
+
+    @media(max-width:600px){.form-grid{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+<nav>
+  <a class="nav-brand" href="index.html">
+    <div class="nav-logo">✝</div>
+    <div><div class="brand-name">HKBP</div><div class="brand-sub">165 Tahun</div></div>
+  </a>
+  <a class="nav-back" href="index.html">← Kembali ke Beranda</a>
+</nav>
+
+<div class="page">
+  <div class="page-header">
+    <div class="page-tag">Pendaftaran Peserta</div>
+    <h1 class="page-title">Daftar Peserta<br><span>HUT ke-165 HKBP</span></h1>
+    <p class="page-desc">Isi formulir di bawah ini dengan lengkap dan benar. Pastikan data yang dimasukkan sesuai dengan KTP Anda. Kuota terbatas per distrik.</p>
+  </div>
+
+  <div class="form-card">
+    <!-- QUOTA BANNER -->
+    <div class="quota-banner" id="quota-banner">
+      <div class="q-icon">ℹ️</div>
+      <div class="quota-info">Pilih distrik terlebih dahulu untuk melihat sisa kuota.</div>
+    </div>
+
+    <!-- SUCCESS STATE -->
+    <div class="success-state" id="success-state">
+      <div class="success-icon">✓</div>
+      <div class="success-title">Pendaftaran Berhasil!</div>
+      <div class="success-desc">Terima kasih telah mendaftar sebagai peserta HUT ke-165 HKBP. Data Anda telah kami terima dan akan diproses oleh panitia.</div>
+      <div class="success-ref" id="success-ref">REF: –</div>
+      <br>
+      <a href="index.html" class="btn-back">Kembali ke Beranda</a>
+    </div>
+
+    <!-- FORM -->
+    <form id="reg-form" onsubmit="submitForm(event)" novalidate>
+      <div class="form-grid">
+
+        <!-- Nama Peserta -->
+        <div class="fg full" id="fg-nama">
+          <label for="nama">Nama Peserta <span>*</span></label>
+          <input type="text" id="nama" name="nama" placeholder="Nama lengkap sesuai KTP" autocomplete="name"/>
+          <span class="err-msg">Nama peserta wajib diisi.</span>
+        </div>
+
+        <!-- NIK -->
+        <div class="fg full" id="fg-nik">
+          <label for="nik">NIK / No. KTP <span>*</span></label>
+          <input type="text" id="nik" name="nik" placeholder="16 digit nomor KTP" maxlength="16" inputmode="numeric"/>
+          <span class="err-msg">NIK harus 16 digit angka.</span>
+        </div>
+
+        <hr class="divider full">
+
+        <!-- Distrik -->
+        <div class="fg full" id="fg-distrik">
+          <label for="distrik">Distrik <span>*</span></label>
+          <select id="distrik" name="distrik" onchange="updateQuota()">
+            <option value="">— Pilih Distrik —</option>
+          </select>
+          <span class="err-msg">Distrik wajib dipilih.</span>
+        </div>
+
+        <!-- HKBP -->
+        <div class="fg" id="fg-hkbp">
+          <label for="hkbp">HKBP <span>*</span></label>
+          <input type="text" id="hkbp" name="hkbp" placeholder="Nama HKBP"/>
+          <span class="err-msg">HKBP wajib diisi.</span>
+        </div>
+
+        <!-- Resort -->
+        <div class="fg" id="fg-resort">
+          <label for="resort">Resort <span>*</span></label>
+          <input type="text" id="resort" name="resort" placeholder="Nama Resort"/>
+          <span class="err-msg">Resort wajib diisi.</span>
+        </div>
+
+        <!-- Nama Gereja -->
+        <div class="fg full" id="fg-gereja">
+          <label for="gereja">Nama Gereja <span>*</span></label>
+          <input type="text" id="gereja" name="gereja" placeholder="Nama gereja asal"/>
+          <span class="err-msg">Nama gereja wajib diisi.</span>
+        </div>
+
+        <hr class="divider full">
+
+        <!-- No WA -->
+        <div class="fg" id="fg-wa">
+          <label for="wa">No. WA / Telepon <span>*</span></label>
+          <input type="tel" id="wa" name="wa" placeholder="08xxxxxxxxxx" inputmode="tel"/>
+          <span class="err-msg">Nomor telepon wajib diisi.</span>
+        </div>
+
+        <!-- Alamat -->
+        <div class="fg full" id="fg-alamat">
+          <label for="alamat">Alamat <span>*</span></label>
+          <textarea id="alamat" name="alamat" placeholder="Alamat lengkap sesuai domisili"></textarea>
+          <span class="err-msg">Alamat wajib diisi.</span>
+        </div>
+
+      </div>
+
+      <div class="submit-wrap">
+        <button type="submit" class="btn-submit" id="btn-submit">Kirim Pendaftaran →</button>
+        <p class="form-note">Data yang Anda kirim akan disimpan dengan aman dan hanya digunakan untuk keperluan acara HUT ke-165 HKBP.</p>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+<script src="firebase-config.js"></script>
+<script>
+  // POPULATE DISTRICTS
+  const sel=document.getElementById('distrik');
+  DISTRICTS.forEach(d=>{const o=document.createElement('option');o.value=d;o.textContent=d;sel.appendChild(o)});
+
+  // QUOTA STATE
+  let quotas={},regCounts={},quotaLoaded=false;
+
+  function loadQuotasAndCounts(){
+    // Load quotas from settings
+    db.collection('settings').doc('quotas').get().then(doc=>{
+      quotas=doc.exists?doc.data():{};
+      DISTRICTS.forEach(d=>{if(!quotas[d])quotas[d]=DEFAULT_QUOTA});
+      quotaLoaded=true;
+    }).catch(()=>{DISTRICTS.forEach(d=>quotas[d]=DEFAULT_QUOTA);quotaLoaded=true});
+
+    // Load registration counts per district
+    db.collection('registrations').get().then(snap=>{
+      regCounts={};
+      snap.forEach(doc=>{const d=doc.data().distrik;if(d)regCounts[d]=(regCounts[d]||0)+1});
+    });
+  }
+  loadQuotasAndCounts();
+
+  function updateQuota(){
+    const d=document.getElementById('distrik').value;
+    const banner=document.getElementById('quota-banner');
+    if(!d){banner.innerHTML='<div class="q-icon">ℹ️</div><div class="quota-info">Pilih distrik terlebih dahulu untuk melihat sisa kuota.</div>';return}
+    const q=quotas[d]||DEFAULT_QUOTA,r=regCounts[d]||0,sisa=Math.max(0,q-r);
+    const pct=Math.round((r/q)*100);
+    const color=sisa===0?'#e05555':sisa<q*0.1?'#e09455':'#4caf7d';
+    banner.innerHTML=`<div class="q-icon">${sisa===0?'🔴':'🟢'}</div><div class="quota-info">
+      <strong>${d}</strong> — Terdaftar: <strong style="color:${color}">${r}</strong> / Kuota: <strong>${q}</strong> — Sisa: <strong style="color:${color}">${sisa}</strong>
+      <div style="margin-top:8px;height:6px;background:rgba(255,255,255,.1);border-radius:999px;overflow:hidden">
+        <div style="height:100%;width:${pct}%;background:${color};border-radius:999px;transition:width .5s"></div>
+      </div>
+    </div>`;
+    if(sisa===0){document.getElementById('btn-submit').disabled=true;banner.style.borderColor='var(--red)'}
+    else{document.getElementById('btn-submit').disabled=false;banner.style.borderColor='var(--border)'}
+  }
+
+  // VALIDATION
+  function validate(){
+    const fields=[
+      {id:'nama',check:v=>v.trim().length>2,msg:''},
+      {id:'nik',check:v=>/^\d{16}$/.test(v.trim()),msg:''},
+      {id:'distrik',check:v=>v!=='',msg:''},
+      {id:'hkbp',check:v=>v.trim().length>1,msg:''},
+      {id:'resort',check:v=>v.trim().length>1,msg:''},
+      {id:'gereja',check:v=>v.trim().length>1,msg:''},
+      {id:'wa',check:v=>v.trim().length>8,msg:''},
+      {id:'alamat',check:v=>v.trim().length>5,msg:''},
+    ];
+    let ok=true;
+    fields.forEach(f=>{
+      const el=document.getElementById(f.id),fg=document.getElementById('fg-'+f.id);
+      const valid=f.check(el.value);
+      el.classList.toggle('err',!valid);
+      fg.classList.toggle('has-err',!valid);
+      if(!valid)ok=false;
+    });
+    return ok;
+  }
+
+  // SUBMIT
+  async function submitForm(e){
+    e.preventDefault();
+    if(!validate()){showToast('Mohon lengkapi semua field yang wajib diisi.','error');return}
+
+    const btn=document.getElementById('btn-submit');
+    btn.disabled=true;btn.textContent='Mengirim…';
+
+    const data={
+      nama:document.getElementById('nama').value.trim(),
+      nik:document.getElementById('nik').value.trim(),
+      distrik:document.getElementById('distrik').value,
+      hkbp:document.getElementById('hkbp').value.trim(),
+      resort:document.getElementById('resort').value.trim(),
+      namaGereja:document.getElementById('gereja').value.trim(),
+      noWA:document.getElementById('wa').value.trim(),
+      alamat:document.getElementById('alamat').value.trim(),
+      createdAt:firebase.firestore.FieldValue.serverTimestamp(),
+      status:'pending'
+    };
+
+    try{
+      const ref=await db.collection('registrations').add(data);
+      document.getElementById('reg-form').style.display='none';
+      document.getElementById('quota-banner').style.display='none';
+      const ss=document.getElementById('success-state');
+      ss.classList.add('show');
+      document.getElementById('success-ref').textContent='REF: '+ref.id.toUpperCase().slice(0,8);
+    }catch(err){
+      console.error(err);
+      showToast('Terjadi kesalahan. Coba lagi atau hubungi panitia.','error');
+      btn.disabled=false;btn.textContent='Kirim Pendaftaran →';
+    }
+  }
+
+  // TOAST
+  function showToast(msg,type=''){
+    const t=document.getElementById('toast');t.textContent=msg;t.className='toast '+type+' show';
+    setTimeout(()=>t.classList.remove('show'),3500);
+  }
+
+  // NIK: numbers only
+  document.getElementById('nik').addEventListener('input',function(){this.value=this.value.replace(/\D/g,'')});
+</script>
+</body>
+</html>
